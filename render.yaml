@@ -6,7 +6,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://tracking-system-backend.onrender.com/api
+        value: https://tracking-system-backend-htdd.onrender.com/api
     routes:
       - type: rewrite
         source: /*
