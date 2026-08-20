@@ -21,3 +21,9 @@ Opens at `http://localhost:5173`.
 ```bash
 npm run build
 ```
+
+By default the app calls the backend at `http://localhost:8080/api`. To point at a different backend (e.g. in production), set `VITE_API_BASE_URL` at build time — see `.env.example`.
+
+## Deploy (Render)
+
+`render.yaml` defines this as a Render Static Site (build: `npm install && npm run build`, publish: `dist`), with an SPA rewrite so client-side routes work, and `VITE_API_BASE_URL` pointed at the deployed backend. In the Render dashboard: **New → Blueprint**, connect this repo, and Render provisions it from `render.yaml`. Update `VITE_API_BASE_URL` in the Render dashboard if your backend's URL differs from `https://tracking-system-backend.onrender.com`.
