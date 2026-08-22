@@ -24,13 +24,22 @@ export function AuthProvider({ children }) {
     return loggedInUser;
   }
 
+  async function register(email, password, name) {
+    const registeredUser = await apiClient.request('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, name }),
+    });
+    setUser(registeredUser);
+    return registeredUser;
+  }
+
   async function logout() {
     await apiClient.request('/auth/logout', { method: 'POST' }).catch(() => {});
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

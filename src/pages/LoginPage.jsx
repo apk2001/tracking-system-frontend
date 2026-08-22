@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 export default function LoginPage() {
@@ -29,9 +29,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="page page--login">
-      <form className="login-form" onSubmit={handleSubmit}>
-        <h2 className="login-form__title">Log In</h2>
+    <div className="page page--auth">
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <h2 className="auth-form__title">Log In</h2>
         <label className="form-field">
           <span className="form-field__label">Email</span>
           <input
@@ -50,10 +50,13 @@ export default function LoginPage() {
             required
           />
         </label>
-        <button className="login-form__submit" type="submit" disabled={submitting}>
+        <button className="auth-form__submit" type="submit" disabled={submitting}>
           {submitting ? 'Logging in...' : 'Log In'}
         </button>
-        {error && <p className="login-form__status login-form__status--error">{error}</p>}
+        {error && <p className="auth-form__status auth-form__status--error">{error}</p>}
+        <p className="auth-form__link">
+          First time here? <Link to="/register">Create an account</Link>
+        </p>
       </form>
     </div>
   );
