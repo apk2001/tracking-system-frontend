@@ -48,6 +48,7 @@ export const CATEGORIES = [
         optionLabels: { BREAKFAST: 'Breakfast', LUNCH: 'Lunch', DINNER: 'Dinner', SNACKS: 'Snacks' },
       },
       { name: 'description', label: 'Food?', type: 'text', maxLength: 100 },
+      { name: 'eatenAt', label: 'Eaten At', type: 'datetime' },
     ],
     tableColumns: [
       { key: 'date', label: 'Date' },
